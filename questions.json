@@ -1,0 +1,530 @@
+{
+  "questions": [
+    {
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure que usa Microsoft Entra Permissions Management.\n\nTiene una cuenta de Amazon Web Services (AWS).\n\nPlanea conectar Permissions Management a AWS.\n\nNecesita crear una aplicación de Permissions Management en Azure.\n\n¿Cómo debe completar el comando de PowerShell? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Cmdlet de PowerShell que se debe usar",
+      "options": [
+        "New-AzureADApplication",
+        "New-AzureADApplicationExtensionProperty",
+        "New-AzureADApplicationKeyCredential"
+      ],
+      "correct": "New-AzureADApplication"
+    },
+    {
+      "resource": "Parámetro que se debe usar",
+      "options": [
+        "-GroupMembershipClaims",
+        "-IdentifierUrls",
+        "-InformationalUrls",
+        "-KeyCredentials"
+      ],
+      "correct": "-IdentifierUrls"
+    }
+  ],
+  "explanation": "<strong>New-AzureADApplication</strong><ul><li>✔ Se utiliza para crear una nueva aplicación registrada en Microsoft Entra ID, que es necesaria para integrar Permissions Management con AWS.</li><li>✖ Los otros cmdlets solo agregan propiedades o credenciales a aplicaciones existentes.</li></ul><strong>-IdentifierUrls</strong><ul><li>✔ Define el URI de identificador de la aplicación (Application ID URI), requerido para escenarios de autenticación OIDC como la conexión con AWS.</li><li>✖ Los demás parámetros no establecen el identificador de la aplicación necesario para esta integración.</li></ul>"
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure llamada Sub1.\n\nPlanea incorporar Microsoft Entra Permissions Management.\n\nNecesita asegurarse de que los usuarios de Permissions Management puedan administrar las asignaciones de roles para Sub1. La solución debe seguir el principio de privilegio mínimo.\n\n¿Qué rol debe asignar y a qué identidad debe asignar el rol? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Rol que se debe asignar",
+      "options": [
+        "Contributor",
+        "Reader",
+        "Security Admin",
+        "User Access Administrator"
+      ],
+      "correct": "User Access Administrator"
+    },
+    {
+      "resource": "Identidad a la que se debe asignar el rol",
+      "options": [
+        "Azure Credential Configuration Endpoint Service",
+        "Cloud Infrastructure Entitlements Management",
+        "Microsoft Azure Management"
+      ],
+      "correct": "Cloud Infrastructure Entitlements Management"
+    }
+  ],
+  "explanation": "<strong>User Access Administrator</strong><ul><li>✔ Este rol permite administrar asignaciones de roles en Azure sin otorgar permisos para modificar recursos, cumpliendo con el principio de privilegio mínimo.</li><li>✖ Contributor concede permisos excesivos para crear y modificar recursos.</li><li>✖ Reader solo permite ver recursos y no administrar roles.</li><li>✖ Security Admin está enfocado en seguridad, no en control de acceso de Azure RBAC.</li></ul><strong>Cloud Infrastructure Entitlements Management</strong><ul><li>✔ Es la identidad de servicio utilizada por Microsoft Entra Permissions Management para administrar permisos y asignaciones de roles en Azure.</li><li>✖ Las otras identidades no son las utilizadas por Permissions Management para la gobernanza de accesos.</li></ul>"
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure que está vinculada a un inquilino de Microsoft Entra. El inquilino contiene las identidades que se muestran en la siguiente tabla.\n\nNombre | Tipo | Rol\nUser1 | Usuario | Administrador de mesa de ayuda\nUser2 | Usuario | Administrador de acceso condicional\nGroup1 | Grupo | Administrador global\nGroup2 | Grupo | Administrador de Exchange\nApp1 | Aplicación registrada | Administrador de autenticación\n\nEl inquilino está incorporado a Permissions Management.\n\nCrea los recursos de Azure que se muestran en la siguiente tabla.\n\nNombre | Tipo | Rol\nManaged1 | Identidad administrada | Propietario\nManaged2 | Identidad administrada | Administrador de aplicaciones en la nube\nSPrincipal1 | Entidad de servicio | Operador de seguridad\n\nDesde Microsoft Entra Insights, ¿qué identidad se incluirá en Cuentas asignadas a roles altamente privilegiados y qué identidad se incluirá en Entidades de servicio con asignaciones de roles privilegiados?",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Cuentas asignadas a roles altamente privilegiados",
+      "options": [
+        "User1",
+        "User2",
+        "Group1",
+        "Group2",
+        "App1"
+      ],
+      "correct": "Group1"
+    },
+    {
+      "resource": "Entidades de servicio con asignaciones de roles privilegiados",
+      "options": [
+        "Managed1",
+        "Managed2",
+        "SPrincipal1"
+      ],
+      "correct": "SPrincipal1"
+    }
+  ],
+  "explanation": "<strong>Group1</strong><ul><li>✔ El rol Administrador global es uno de los roles más altamente privilegiados en Microsoft Entra ID y se incluye en la categoría de cuentas con privilegios elevados.</li><li>✖ Los otros roles tienen privilegios limitados o están enfocados a funciones específicas.</li></ul><strong>SPrincipal1</strong><ul><li>✔ Es una entidad de servicio con un rol de seguridad asignado, por lo que aparece en la sección de entidades de servicio con roles privilegiados.</li><li>✖ Las identidades administradas se tratan de forma distinta en los informes de Entra Insights.</li></ul>"
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene un inquilino de Microsoft Entra que contiene configuraciones de rol de Microsoft Entra Privileged Identity Management para el rol de administrador de usuarios como se muestra en la siguiente ilustración.\n\nUse los menús desplegables para seleccionar la opción de respuesta que completa cada declaración según la información presentada en el gráfico.\n\nNOTA: Cada selección correcta vale un punto.",
+  "image": "img/pregunta5.png",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Frecuencia con la que se debe realizar la autenticación multifactor (MFA)",
+      "options": [
+        "8 horas",
+        "15 días",
+        "1 mes"
+      ],
+      "correct": "8 horas"
+    },
+    {
+      "resource": "Quién debe aprobar la activación del rol",
+      "options": [
+        "solo administrador global",
+        "administrador global o administrador de roles privilegiados",
+        "administrador de usuarios asignado permanentemente",
+        "solo administrador de roles privilegiados"
+      ],
+      "correct": "solo administrador de roles privilegiados"
+    }
+  ],
+  "explanation": "<strong>8 horas</strong><ul><li>✔ La configuración de PIM indica que la verificación MFA se requiere cada vez que se activa el rol durante un período de 8 horas.</li><li>✖ Las otras opciones no coinciden con el valor mostrado en la configuración.</li></ul><strong>Solo administrador de roles privilegiados</strong><ul><li>✔ La configuración de aprobación indica que únicamente el administrador de roles privilegiados puede aprobar la activación del rol de administrador de usuarios.</li><li>✖ Las otras opciones no coinciden con los aprobadores configurados en la directiva PIM.</li></ul>"
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure que contiene los recursos que se muestran en la siguiente tabla.\n\nLa suscripción usa Privileged Identity Management (PIM).\n\nDebe configurar los siguientes controles de acceso usando PIM:\n\n- Asegurarse de que User1 pueda leer y actualizar Secret1.\n- Asegurarse de que User2 pueda leer el contenido de los secretos almacenados en Vault2.\n\nLa solución debe seguir el principio de privilegio mínimo.\n\n¿Qué método de autorización debe usar para cada usuario?",
+  "resources": [
+    { "name": "User1", "type": "Usuario", "description": "No aplicable" },
+    { "name": "User2", "type": "Usuario", "description": "No aplicable" },
+    { "name": "Vault1", "type": "Azure Key Vault", "description": "Contiene un secreto llamado Secret1" },
+    { "name": "Vault2", "type": "Azure Key Vault", "description": "Contiene un secreto llamado Secret2" },
+    { "name": "Secret1", "type": "Secreto", "description": "Almacenado en Vault1" },
+    { "name": "Secret2", "type": "Secreto", "description": "Almacenado en Vault2" }
+  ],
+  "answers": [
+    {
+      "resource": "User1",
+      "options": [
+        "El permiso de directiva de acceso GET Secret",
+        "El rol RBAC de Key Vault Secrets Officer",
+        "El rol RBAC de Key Vault Reader",
+        "El rol RBAC de Key Vault Secrets User",
+        "El permiso de directiva de acceso LIST Secret"
+      ],
+      "correct": "El rol RBAC de Key Vault Secrets Officer"
+    },
+    {
+      "resource": "User2",
+      "options": [
+        "El permiso de directiva de acceso GET Secret",
+        "El rol RBAC de Key Vault Secrets Officer",
+        "El rol RBAC de Key Vault Reader",
+        "El rol RBAC de Key Vault Secrets User",
+        "El permiso de directiva de acceso LIST Secret"
+      ],
+      "correct": "El rol RBAC de Key Vault Secrets User"
+    }
+  ],
+  "explanation": "User1 necesita leer y actualizar secretos, por lo que requiere el rol Key Vault Secrets Officer. User2 solo necesita leer secretos, por lo que el rol Key Vault Secrets User cumple con el principio de privilegio mínimo."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene un inquilino de Microsoft Entra que contiene un usuario llamado User1.\n\nTiene una suscripción de Azure llamada Sub1. User1 tiene asignado el rol Propietario para Sub1.\n\nNecesita asegurarse de que User1 pueda incorporar Sub1 a Permissions Management. La solución debe seguir el principio de privilegio mínimo.\n\n¿Qué rol debe asignar para Sub1 y qué rol debe asignar a User1 para el inquilino? Para responder, seleccione las opciones adecuadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Sub1",
+      "options": [
+        "Propietario",
+        "Lector",
+        "Lector de seguridad",
+        "Administrador de acceso de usuarios"
+      ],
+      "correct": "Administrador de acceso de usuarios"
+    },
+    {
+      "resource": "Inquilino",
+      "options": [
+        "Administrador global",
+        "Administrador global de acceso seguro",
+        "Administrador de Permissions Management",
+        "Administrador de seguridad"
+      ],
+      "correct": "Administrador de Permissions Management"
+    }
+  ],
+  "explanation": "Para Sub1 se debe usar Administrador de acceso de usuarios porque permite administrar asignaciones de roles sin otorgar permisos completos de propietario. Para el inquilino se requiere Administrador de Permissions Management, que es el rol específico para incorporar y administrar Permissions Management siguiendo el principio de privilegio mínimo."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene un inquilino de Microsoft Entra que contiene los grupos que se muestran en la siguiente tabla.\n\nNombre | Propietario | Número de usuarios internos | Número de usuarios invitados\nGroup1 | User1 | 500 | 25\nGroup2 | User2 | 295 | 100\n\nCrea una revisión de acceso para Group1 como se muestra en la siguiente tabla.\n\nConfiguración | Valor\nTipo de revisión | Teams + Grupos\nAlcance de la revisión | Todos los usuarios\nRevisores | Los usuarios revisan su propio acceso\n\nCrea una revisión de acceso para Group2 como se muestra en la siguiente tabla.\n\nConfiguración | Valor\nTipo de revisión | Teams + Grupos\nAlcance de la revisión | Solo usuarios invitados\nRevisores | Propietario del grupo\n\n¿Cuál es el número mínimo de licencias de Microsoft Entra ID P2 requeridas para cada grupo? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Group1",
+      "options": [
+        "1",
+        "500",
+        "525"
+      ],
+      "correct": "525"
+    },
+    {
+      "resource": "Group2",
+      "options": [
+        "1",
+        "100",
+        "295",
+        "395"
+      ],
+      "correct": "1"
+    }
+  ],
+  "explanation": "Para Group1 se requieren licencias para todos los usuarios internos (500) y los usuarios invitados (25), dando un total de 525. Para Group2 solo se necesita una licencia para el revisor (propietario del grupo), ya que solo se revisan usuarios invitados."
+},
+{
+  "title": "Pregunta",
+  "text": "Su empresa tiene un inquilino de Microsoft Entra llamado contoso.com. La empresa tiene un socio comercial llamado Fabrikam, Inc.\n\nFabrikam usa Microsoft Entra ID y tiene dos nombres de dominio verificados: fabrikam.com y litwareinc.com. Ambos nombres de dominio se usan para las direcciones de correo electrónico de Fabrikam.\n\nPlanea crear un paquete de acceso llamado package1 que será accesible solo para los usuarios de Fabrikam.\n\nCrea una organización conectada para Fabrikam.\n\nNecesita asegurarse de que package1 sea accesible solo para los usuarios que tengan direcciones de correo electrónico de fabrikam.com.\n\n¿Qué debe hacer? Para responder, seleccione las opciones adecuadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Para permitir el acceso a usuarios que tengan direcciones de correo electrónico fabrikam.com, configure:",
+      "options": [
+        "Una asignación de paquete de acceso en Identity Governance",
+        "Una directiva de paquete de acceso en Identity Governance",
+        "Una directiva de acceso condicional en Microsoft Entra",
+        "La configuración de colaboración externa en Microsoft Entra"
+      ],
+      "correct": "Una directiva de paquete de acceso en Identity Governance"
+    },
+    {
+      "resource": "Para bloquear el acceso a usuarios que tengan direcciones de correo electrónico litwareinc.com, configure:",
+      "options": [
+        "Una asignación de paquete de acceso en Identity Governance",
+        "Una directiva de paquete de acceso en Identity Governance",
+        "Una directiva de acceso condicional en Microsoft Entra",
+        "La configuración de colaboración externa en Microsoft Entra"
+      ],
+      "correct": "La configuración de colaboración externa en Microsoft Entra"
+    }
+  ],
+  "explanation": "La directiva de paquete de acceso en Identity Governance permite definir qué usuarios externos pueden solicitar acceso basándose en dominios de correo electrónico. La configuración de colaboración externa en Microsoft Entra permite bloquear dominios específicos como litwareinc.com."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene un inquilino de Microsoft Entra que contiene un usuario llamado User1.\n\nUn administrador elimina a User1.\n\nNecesita identificar lo siguiente:\n\n- ¿Cuál es el número máximo de días después de que se elimina la cuenta de User1 en que puede restaurar la cuenta?\n- ¿Cuál es el rol con privilegios mínimos que se puede usar para restaurar a User1?\n\n¿Qué debe identificar? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Número de días",
+      "options": [
+        "15",
+        "30",
+        "90",
+        "180"
+      ],
+      "correct": "30"
+    },
+    {
+      "resource": "Rol",
+      "options": [
+        "Administrador de usuarios",
+        "Administrador de red",
+        "Administrador de mesa de ayuda",
+        "Administrador de nombre de dominio"
+      ],
+      "correct": "Administrador de usuarios"
+    }
+  ],
+  "explanation": "Las cuentas eliminadas en Microsoft Entra ID se pueden restaurar hasta por 30 días. El rol con privilegios mínimos que permite restaurar usuarios es Administrador de usuarios."
+},
+{
+  "title": "Pregunta",
+  "text": "Necesita implementar los cambios planificados y los requisitos técnicos para el departamento de marketing.\n\n¿Qué debe hacer? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Para configurar el acceso de los usuarios:",
+      "options": [
+        "Un paquete de acceso",
+        "Una revisión de acceso",
+        "Una directiva de acceso condicional"
+      ],
+      "correct": "Un paquete de acceso"
+    },
+    {
+      "resource": "Para habilitar la colaboración con fabrikam.com:",
+      "options": [
+        "Un dominio aceptado",
+        "Una organización conectada",
+        "Un nombre de dominio personalizado"
+      ],
+      "correct": "Una organización conectada"
+    }
+  ],
+  "explanation": "Un paquete de acceso permite aprovisionar y administrar el acceso de los usuarios de forma controlada. Una organización conectada se usa en Identity Governance para habilitar la colaboración con organizaciones externas como fabrikam.com."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Microsoft 365 E5 que contiene los usuarios que se muestran en la siguiente tabla.\n\nNombre | Miembro de la unidad administrativa\nUser1 | AU1\nUser2 | AU1\nUser3 | AU1\nUser4 | AU2\nUser5 | No es miembro de una unidad administrativa\n\nA los usuarios se les asignan los roles que se muestran en la siguiente tabla.\n\nUsuario | Rol | Alcance del rol\nUser1 | Administrador de contraseñas | Organización\nUser2 | Lector global | Organización\nUser3 | Ninguno | No aplicable\nUser4 | Administrador de contraseñas | AU1\nUser5 | Ninguno | No aplicable\n\n¿Para qué usuarios pueden User1 y User4 restablecer contraseñas? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "User1",
+      "options": [
+        "Solo User3",
+        "Solo User2 y User5",
+        "Solo User3 y User5",
+        "Solo User2, User3 y User5",
+        "Solo User3, User4 y User5",
+        "User2, User3, User4 y User5"
+      ],
+      "correct": "User2, User3, User4 y User5"
+    },
+    {
+      "resource": "User4",
+      "options": [
+        "Solo User3",
+        "Solo User2 y User3",
+        "Solo User3 y User5",
+        "Solo User1, User2 y User3"
+      ],
+      "correct": "Solo User1, User2 y User3"
+    }
+  ],
+  "explanation": "User1 tiene el rol Administrador de contraseñas con alcance en toda la organización, por lo que puede restablecer contraseñas de todos los usuarios excepto otros administradores con privilegios elevados. User4 tiene el rol Administrador de contraseñas con alcance limitado a AU1, por lo que solo puede restablecer contraseñas de los usuarios dentro de AU1."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure.\n\nLos registros de Microsoft Entra se envían a un espacio de trabajo de Log Analytics.\n\nNecesita consultar los registros y mostrar gráficamente el número de inicios de sesión por usuario.\n\n¿Cómo debe completar la consulta? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Primera instrucción de la consulta",
+      "options": [
+        "extend",
+        "print",
+        "project",
+        "render",
+        "summarize"
+      ],
+      "correct": "summarize"
+    },
+    {
+      "resource": "Segunda instrucción de la consulta",
+      "options": [
+        "extend",
+        "print",
+        "project",
+        "render",
+        "summarize"
+      ],
+      "correct": "render"
+    }
+  ],
+  "explanation": "Se usa summarize para agrupar los registros y contar los inicios de sesión por identidad. Luego se usa render para mostrar los resultados de forma gráfica, como un gráfico de columnas."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene un inquilino de Microsoft Entra ID que contiene los grupos que se muestran en la siguiente ilustración.\n\nNombre | Tipo de grupo | Tipo de membresía | Origen | Seguridad habilitada\nAll Company | Microsoft 365 | Asignado | Nube | No\nGroup1 | Microsoft 365 | Asignado | Nube | Sí\nGroup2 | Seguridad | Asignado | Nube | Sí\nGroup3 | Seguridad | Dinámico | Nube | Sí\nGroup4 | Seguridad | Asignado | Windows Server AD | Sí\n\nUse los menús desplegables para seleccionar la opción de respuesta que completa cada declaración según la información presentada en el gráfico.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Puede agregar una identidad administrada a",
+      "options": [
+        "Solo Group2",
+        "Solo All Company y Group1",
+        "Solo Group2, Group3 y Group4",
+        "Solo All Company, Group1 y Group2",
+        "All Company, Group1, Group2, Group3 y Group4"
+      ],
+      "correct": "Solo Group2"
+    },
+    {
+      "resource": "Puede agregar manualmente un usuario de Microsoft Entra en la nube a",
+      "options": [
+        "Solo Group2",
+        "Solo All Company y Group1",
+        "Solo Group2, Group3 y Group4",
+        "Solo All Company, Group1 y Group2",
+        "All Company, Group1, Group2, Group3 y Group4"
+      ],
+      "correct": "Solo All Company, Group1 y Group2"
+    }
+  ],
+  "explanation": "Las identidades administradas solo se pueden agregar a grupos de seguridad asignados en la nube, lo que en este caso corresponde únicamente a Group2. Los usuarios en la nube se pueden agregar manualmente a grupos de Microsoft 365 y a grupos de seguridad asignados en la nube, que son All Company, Group1 y Group2."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Microsoft 365 E5.\n\nNecesita realizar las siguientes tareas:\n\n- Identificar las ubicaciones y direcciones IP utilizadas por los usuarios de Azure AD para iniciar sesión.\n- Revisar la configuración de seguridad de Azure AD e identificar recomendaciones de mejora.\n- Identificar cambios en los usuarios de Azure AD o en las entidades de servicio.\n\n¿Qué debe usar para cada tarea? Para responder, arrastre los recursos adecuados a los requisitos correctos. Cada recurso se puede usar una vez, más de una vez o no usarse.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Identificar las ubicaciones y direcciones IP utilizadas por los usuarios de Azure AD para iniciar sesión",
+      "options": [
+        "Registros de auditoría",
+        "Puntuación de seguridad de identidad",
+        "Registros de aprovisionamiento",
+        "Registros de inicio de sesión"
+      ],
+      "correct": "Registros de inicio de sesión"
+    },
+    {
+      "resource": "Identificar cambios en los usuarios de Azure AD o en las entidades de servicio",
+      "options": [
+        "Registros de auditoría",
+        "Puntuación de seguridad de identidad",
+        "Registros de aprovisionamiento",
+        "Registros de inicio de sesión"
+      ],
+      "correct": "Registros de auditoría"
+    },
+    {
+      "resource": "Revisar la configuración de seguridad de Azure AD e identificar recomendaciones de mejora",
+      "options": [
+        "Registros de auditoría",
+        "Puntuación de seguridad de identidad",
+        "Registros de aprovisionamiento",
+        "Registros de inicio de sesión"
+      ],
+      "correct": "Puntuación de seguridad de identidad"
+    }
+  ],
+  "explanation": "Los registros de inicio de sesión muestran ubicaciones e IP usadas para autenticaciones. Los registros de auditoría permiten rastrear cambios en usuarios y entidades de servicio. La puntuación de seguridad de identidad proporciona evaluaciones y recomendaciones para mejorar la seguridad de Azure AD."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción híbrida de Microsoft 365 que contiene los usuarios que se muestran en la siguiente tabla.\n\nNombre | Rol\nAdmin1 | Administrador global\nAdmin2 | Administrador de aplicaciones\nAdmin3 | Administrador de aplicaciones en la nube\nAdmin4 | Desarrollador de aplicaciones\nUser1 | Ninguno\n\nPlanea implementar una aplicación local llamada App1. App1 se registrará en Azure AD y usará Azure AD Application Proxy.\n\nNecesita delegar la instalación del conector de Application Proxy y asegurarse de que User1 pueda registrar App1 en Azure AD. La solución debe usar el principio de privilegio mínimo.\n\n¿Qué usuario debe realizar la instalación y qué rol debe asignar a User1? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Usuario que debe realizar la instalación",
+      "options": [
+        "Admin1",
+        "Admin2",
+        "Admin3",
+        "Admin4"
+      ],
+      "correct": "Admin2"
+    },
+    {
+      "resource": "Asignar a User1 el rol de",
+      "options": [
+        "Administrador de aplicaciones",
+        "Desarrollador de aplicaciones",
+        "Administrador de aplicaciones en la nube",
+        "Administrador global"
+      ],
+      "correct": "Administrador de aplicaciones en la nube"
+    }
+  ],
+  "explanation": "El Administrador de aplicaciones es el rol con privilegios mínimos necesario para instalar el conector de Azure AD Application Proxy. El rol Administrador de aplicaciones en la nube permite a User1 registrar y administrar aplicaciones empresariales en Azure AD sin otorgar privilegios de administrador global."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure llamada Sub1.\n\nPlanea implementar Microsoft Entra Permissions Management.\n\nNecesita asegurarse de que Permissions Management pueda incorporar Sub1. La solución debe seguir el principio de privilegio mínimo.\n\n¿Cómo debe completar el comando de PowerShell? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Comando de PowerShell",
+      "options": [
+        "New-AzRoleAssignment",
+        "New-AzRoleDefinition",
+        "New-AzTag"
+      ],
+      "correct": "New-AzRoleAssignment"
+    },
+    {
+      "resource": "Nombre de definición de rol",
+      "options": [
+        "Contributor",
+        "Owner",
+        "Reader"
+      ],
+      "correct": "Contributor"
+    }
+  ],
+  "explanation": "Se debe usar New-AzRoleAssignment porque este comando se utiliza para asignar un rol existente a una identidad o aplicación en un ámbito específico, lo cual es necesario para permitir que Permissions Management incorpore la suscripción.\n\nEl rol Contributor es correcto porque proporciona permisos suficientes para administrar recursos dentro de la suscripción sin otorgar control total como lo hace el rol Owner, cumpliendo con el principio de privilegio mínimo.\n\nNew-AzRoleDefinition es incorrecto porque se utiliza para crear nuevos roles personalizados, no para asignar roles existentes.\n\nNew-AzTag es incorrecto porque solo sirve para administrar etiquetas de recursos y no otorga permisos de acceso.\n\nEl rol Owner es incorrecto porque concede permisos completos sobre la suscripción, lo cual excede lo necesario.\n\nEl rol Reader es incorrecto porque solo permite ver recursos y no proporciona los permisos necesarios para que Permissions Management incorpore y administre la suscripción."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Azure que contiene un usuario llamado User1.\n\nIncorpora Microsoft Entra Permissions Management.\n\nNecesita realizar las siguientes tareas:\n\n- Identificar todas las cuentas que están asignadas permanentemente al rol Administrador global.\n- Revisar el Índice de expansión de permisos (PCI) de User1.\n\n¿Qué pestaña en Permissions Management debe usar para cada tarea? Para responder, seleccione las opciones adecuadas en el área de respuesta.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Identificar todas las cuentas que están asignadas permanentemente al rol Administrador global",
+      "options": [
+        "Análisis",
+        "Auditoría",
+        "Azure AD Insights",
+        "Panel",
+        "Informes"
+      ],
+      "correct": "Azure AD Insights"
+    },
+    {
+      "resource": "Revisar el PCI de User1",
+      "options": [
+        "Análisis",
+        "Auditoría",
+        "Azure AD Insights",
+        "Panel",
+        "Informes"
+      ],
+      "correct": "Panel"
+    }
+  ],
+  "explanation": "Azure AD Insights proporciona visibilidad sobre asignaciones de roles privilegiados, incluyendo cuentas con el rol Administrador global asignado de forma permanente.\n\nEl Panel (Dashboard) muestra métricas clave como el Permission Creep Index (PCI), lo que permite revisar rápidamente el nivel de expansión de permisos de un usuario.\n\nLas pestañas Análisis y Auditoría se utilizan para explorar tendencias y eventos específicos, no para ver directamente asignaciones permanentes de roles o métricas resumidas como el PCI.\n\nLa pestaña Informes se enfoca en reportes exportables y no en visualización en tiempo real de métricas o roles privilegiados."
+},
+{
+  "title": "Pregunta",
+  "text": "Tiene una suscripción de Microsoft 365 E5.\n\nNecesita crear un grupo dinámico de usuarios que incluya a todos los usuarios que NO tengan un departamento definido en su perfil de usuario.\n\n¿Cómo debe completar la regla de membresía? Para responder, seleccione las opciones adecuadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "resources": [],
+  "answers": [
+    {
+      "resource": "Operador de comparación",
+      "options": [
+        "-eq",
+        "-match",
+        "-ne",
+        "-notIn"
+      ],
+      "correct": "-eq"
+    },
+    {
+      "resource": "Valor a comparar",
+      "options": [
+        "\"\"",
+        "null",
+        "$null",
+        "\"null\""
+      ],
+      "correct": "null"
+    }
+  ],
+  "explanation": "La expresión correcta para identificar usuarios sin un valor definido en el atributo department es usar el operador -eq con el valor null, lo que indica que el campo no contiene ningún valor.\n\nEl operador -match se usa para coincidencias de texto mediante expresiones regulares, no para comprobar valores vacíos.\n\nEl operador -ne se utiliza para verificar desigualdad, lo cual no garantiza que el valor esté vacío.\n\nEl operador -notIn se usa para comparar contra listas de valores, no para comprobar null.\n\nEl valor \"\" representa una cadena vacía, que es diferente de un valor no definido.\n\nEl valor $null se usa en PowerShell, pero en reglas dinámicas de Azure AD se utiliza null sin el signo de dólar.\n\nEl valor \"null\" es una cadena literal, no un valor nulo real."
+}
+
+
+  ]
+}
